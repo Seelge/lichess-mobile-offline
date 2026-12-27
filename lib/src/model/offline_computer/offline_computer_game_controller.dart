@@ -639,6 +639,9 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
     state = state.copyWith(isEngineThinking: true);
 
+    // Another game may be started while the engine is thinking: its move is not for that one.
+    final gameId = state.game.id;
+
     try {
       final variant = state.game.meta.variant;
       final uciMove = await _opponent.findMove(
@@ -653,7 +656,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       );
       final move = Move.parse(uciMove);
 
-      if (state.game.playable) {
+      if (state.game.id == gameId && state.game.playable) {
         _applyMove(move!);
         // After engine move, precompute hints for player's turn (in casual or practice mode)
         // Wait for the engine move animation to complete before computing hints to avoid stuttering.
@@ -669,7 +672,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       // Unexpected engine error occurred.
       _logger.warning('Failed to play engine move!', e, st);
     } finally {
-      if (state.game.playable || state.game.finished) {
+      if (state.game.id == gameId && (state.game.playable || state.game.finished)) {
         state = state.copyWith(isEngineThinking: false);
       }
     }
