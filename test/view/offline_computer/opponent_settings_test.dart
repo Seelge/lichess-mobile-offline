@@ -158,7 +158,7 @@ void main() {
       await tester.drag(find.byType(Slider), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
-      expect(host.reported, [const StockfishOpponentSpec(StockfishLevel.level1)]);
+      expect(host.reported, [const StockfishOpponentSpec(StockfishLevel.levelMinus2)]);
     });
 
     testWidgets('follows the form back to Stockfish for a variant Maia cannot play', (

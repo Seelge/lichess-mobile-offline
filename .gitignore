@@ -48,3 +48,6 @@ doc/api/
 .cache/
 # Widget Preview related
 .widget_preview/
+
+# Private notes for handoff.md
+/handoff.local.md

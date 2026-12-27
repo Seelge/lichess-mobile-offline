@@ -1,3 +1,29 @@
+# Chess: a simple offline app
+
+This is an unofficial fork of [Lichess Mobile](https://github.com/lichess-org/mobile). It is not made
+or supported by Lichess.
+
+The fork adds "Chess", a very simple Android app for playing against the computer: choose a level and
+a colour, and play. It has large buttons, hints and take back, continues an unfinished game when it is
+opened again, and does not use the network. Its texts follow the language of the phone, with the same
+languages as Lichess Mobile. On German phones, the app is called "Schach".
+
+There are no ready-made downloads. To build it, [set up the development
+environment](./docs/setting_dev_env.md), then run:
+
+```bash
+flutter pub get
+dart run build_runner build
+flutter build apk --release --target-platform android-arm,android-arm64 -t lib/main_simple.dart
+```
+
+The APK is signed with your local Android debug key and needs Android 8.0 or newer. The code of the
+app is in [`lib/src/simple`](./lib/src/simple).
+
+The original README follows.
+
+---
+
 # Lichess Mobile
 
 Second iteration of the [Lichess mobile app](https://lichess.org/mobile).

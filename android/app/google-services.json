@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:974101866555:android:91f3475b526b436bb8541e",
         "android_client_info": {
-          "package_name": "org.lichess.mobileV2"
+          "package_name": "org.lichess.mobileV2.simple"
         }
       },
       "oauth_client": [

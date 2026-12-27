@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/init.dart';
@@ -16,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 Future<void> bootstrapApp(
   LichessBindingBase Function() initializeBinding, {
   Widget app = const AppInitializationScreen(),
+  List<Override> overrides = const [],
 }) async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   final lichessBinding = initializeBinding();
@@ -52,7 +54,12 @@ Future<void> bootstrapApp(
     LiquidGlassWidgets.wrap(
       theme: const .ios27(),
       brightnessResolver: Theme.maybeBrightnessOf,
-      child: ProviderScope(observers: [ProviderLogger()], retry: lichessProviderRetry, child: app),
+      child: ProviderScope(
+        observers: [ProviderLogger()],
+        retry: lichessProviderRetry,
+        overrides: overrides,
+        child: app,
+      ),
     ),
   );
 }

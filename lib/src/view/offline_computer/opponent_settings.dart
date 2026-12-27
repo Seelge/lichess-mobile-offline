@@ -278,10 +278,10 @@ class _StockfishLevelTileState() extends State<_StockfishLevelTile> {
       subtitle: NonLinearSlider(
         value: _shown.level,
         values: StockfishLevel.values.map((l) => l.level).toList(),
-        onChange: (value) => setState(() => _dragged = StockfishLevel.values[value.toInt() - 1]),
+        onChange: (value) => setState(() => _dragged = StockfishLevel.fromLevel(value.toInt())),
         onChangeEnd: (value) {
           setState(() => _dragged = null);
-          widget.onChanged(StockfishLevel.values[value.toInt() - 1]);
+          widget.onChanged(StockfishLevel.fromLevel(value.toInt())!);
         },
       ),
     );
